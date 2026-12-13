@@ -1,51 +1,44 @@
-
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const DATA_FILE = path.join(__dirname, "submissions.json");
 
 app.use(express.json({ limit: "20kb" }));
 
-app.use(
-  express.static(path.join(__dirname, "public"), {
-    dotfiles: "deny"
-  })
-);
+// Allow your GitHub Pages website to communicate with this server
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-// Create submissions.json automatically
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
+  next();
+});
+
+// Create submissions file if it doesn't exist
 if (!fs.existsSync(DATA_FILE)) {
   fs.writeFileSync(DATA_FILE, "[]", "utf8");
 }
 
-// Receive form submissions
+// Receive answers
 app.post("/send-answers", (req, res) => {
   try {
-    const {
-      name,
-      appearance,
-      btc,
-      breb,
-      personality
-    } = req.body;
+    const { name, appearance, btc, breb, personality } = req.body;
 
-    const answers = {
-      name,
-      appearance,
-      btc,
-      breb,
-      personality
-    };
+    const answers = { name, appearance, btc, breb, personality };
 
-    // Validate all answers
     if (
       Object.values(answers).some(
         answer =>
           typeof answer !== "string" ||
-          answer.trim().length === 0 ||
+          !answer.trim() ||
           answer.length > 5000
       )
     ) {
@@ -55,19 +48,16 @@ app.post("/send-answers", (req, res) => {
       });
     }
 
-    // Read existing submissions
     const submissions = JSON.parse(
       fs.readFileSync(DATA_FILE, "utf8")
     );
 
-    // Create a new record
     const submission = {
-      id: submissions.length + 1,
+      id: Date.now(),
       submittedAt: new Date().toISOString(),
       ...answers
     };
 
-    // Save it
     submissions.push(submission);
 
     fs.writeFileSync(
@@ -76,16 +66,7 @@ app.post("/send-answers", (req, res) => {
       "utf8"
     );
 
-    // Display answers in VS Code terminal
-    console.log("\n================================");
-    console.log("       NEW FORM SUBMISSION");
-    console.log("================================");
-    console.log("Name:", name);
-    console.log("Appearance:", appearance);
-    console.log("BTC:", btc);
-    console.log("Breb:", breb);
-    console.log("Personality:", personality);
-    console.log("================================\n");
+    console.log("NEW FORM SUBMISSION:", submission);
 
     res.json({
       success: true,
@@ -102,11 +83,7 @@ app.post("/send-answers", (req, res) => {
   }
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log("--------------------------------");
-  console.log("       FORM 09 SERVER");
-  console.log("--------------------------------");
-  console.log(`Website: http://localhost:${PORT}/btc.html`);
-  console.log("Waiting for submissions...");
+app.listen(PORT, "0.0.0.0", () => {
+  console.log("FORM 09 SERVER RUNNING");
+  console.log(`Port: ${PORT}`);
 });
