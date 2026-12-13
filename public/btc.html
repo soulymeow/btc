@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLEASE ANSWER</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&display=swap');
+
+* {
+  box-sizing: border-box;
+  cursor: crosshair;
+}
+
+:root {
+  --red: #a00000;
+  --white: #d8d4ce;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: var(--white);
+  font-family: 'Special Elite', monospace;
+  overflow-x: hidden;
+  transition: background 1s;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .18;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    rgba(255,255,255,.05) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 19;
+  background: radial-gradient(ellipse, transparent 30%, #000 100%);
+}
+
+.noise {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 18;
+  opacity: .08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  animation: noiseMove .2s steps(2) infinite;
+}
+
+@keyframes noiseMove {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2%,-2%); }
+  50% { transform: translate(-2%,2%); }
+  75% { transform: translate(2%,2%); }
+  100% { transform: translate(-2%,-2%); }
+}
+
+#app {
+  position: relative;
+  z-index: 5;
+  width: min(650px, 90%);
+  margin: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+.topline {
+  color: #6e0000;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #300000;
+  padding-bottom: 12px;
+}
+
+h1 {
+  color: #d0c9c0;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: normal;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  text-shadow: 2px 0 #570000;
+}
+
+.description {
+  color: #77716c;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #0b0b0b;
+  border: 1px solid #38302d;
+  color: #ddd;
+  padding: 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 15px;
+  outline: none;
+  margin-bottom: 20px;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: #8b0000;
+  box-shadow: 0 0 12px #4d0000;
+}
+
+button {
+  background: #0c0c0c;
+  color: #bcb5ae;
+  border: 1px solid #49413b;
+  padding: 15px 18px;
+  width: 100%;
+  text-align: left;
+  font-family: 'Special Elite', monospace;
+  font-size: 14px;
+  margin: 7px 0;
+  transition: .15s;
+  position: relative;
+}
+
+button:hover {
+  border-color: #a00000;
+  color: white;
+  background: #1b0505;
+}
+
+button:active {
+  transform: scale(.99);
+}
+
+#progress {
+  font-family: 'Share Tech Mono', monospace;
+  color: #4f4843;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+#notifications {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 50;
+  width: min(260px, 80vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.notification {
+  background: #100d0d;
+  border: 1px solid #650000;
+  color: #e0d7d0;
+  padding: 12px 15px;
+  font-size: 12px;
+  box-shadow: 0 0 15px #270000;
+  animation: notify .2s ease-out;
+}
+
+.notification b {
+  color: #b00000;
+  display: block;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+@keyframes notify {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.glitch {
+  animation: glitch .15s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); filter: none; }
+  20% { transform: translate(-3px,1px); filter: contrast(1.5); }
+  40% { transform: translate(3px,-1px); }
+  60% { transform: translate(-2px,2px); filter: hue-rotate(20deg); }
+  80% { transform: translate(2px,1px); }
+  100% { transform: translate(0); }
+}
+
+body.bad {
+  background: #100000;
+}
+
+body.bad #app {
+  animation: shake .12s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0); }
+  25% { transform: translate(2px,-1px); }
+  50% { transform: translate(-2px,1px); }
+  75% { transform: translate(1px,2px); }
+  100% { transform: translate(0); }
+}
+
+#trapChoices {
+  position: relative;
+  min-height: 190px;
+}
+
+.trap-button {
+  display: block;
+  width: 100%;
+}
+
+#noButton {
+  color: #9b1717;
+  border-color: #4b0000;
+  width: 100%;
+  transition: left .12s, top .12s;
+}
+
+#noButton.bleeding {
+  color: #ff0808;
+  border-color: #d00000;
+  text-shadow: 0 0 8px red;
+  background: linear-gradient(180deg, #120000, #310000 70%, #5c0000);
+  animation: bleed .4s infinite;
+}
+
+@keyframes bleed {
+  0%,100% { box-shadow: 0 0 5px #500000; }
+  50% { box-shadow: 0 0 18px #a00000; }
+}
+
+#blood {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(100,0,0,.35), transparent 60%);
+  transition: opacity .5s;
+}
+
+body.blood #blood {
+  opacity: 1;
+}
+
+#terminal {
+  display: none;
+  font-family: 'Share Tech Mono', monospace;
+  color: #ddd;
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-wrap;
+  text-shadow: 0 0 7px #aaa;
+}
+
+#terminal.show {
+  display: block;
+}
+
+#crash {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: black;
+  color: #eee;
+  font-family: 'Share Tech Mono', monospace;
+  padding: 18px;
+  font-size: 12px;
+  line-height: 1.8;
+  text-align: right;
+}
+
+#crash.show {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  animation: crashFlash .15s steps(2) 4;
+}
+
+#crash p {
+  margin: 2px 0;
+}
+
+#crash .blood-text {
+  color: #650000;
+}
+
+@keyframes crashFlash {
+  0% { background: black; }
+  50% { background: #250000; }
+  100% { background: black; }
+}
+
+.sound-toggle {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  z-index: 60;
+  width: auto;
+  font-size: 10px;
+  padding: 9px 12px;
+  color: #777;
+  border-color: #292020;
+  text-align: center;
+}
+
+#leaveScene {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: black;
+  align-items: center;
+  justify-content: center;
+}
+
+#leaveScene.show {
+  display: flex;
+}
+
+#leaveScene img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#leaveScene.glitching {
+  animation: glitch .1s infinite;
+}
+
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<div id="blood"></div>
+<div id="notifications"></div>
+
+<main id="app">
+  <div class="topline">FORM 09 // INTERNAL RECORD</div>
+
+  <section id="questionArea">
+    <h1 id="question">Before we begin...</h1>
+    <p class="description" id="description">
+      Please answer every question honestly.
+      There is no need to be afraid.
+    </p>
+    <div id="answerArea"></div>
+    <div id="progress">ENTRY 00 / 05</div>
+  </section>
+
+  <section id="terminal"></section>
+</main>
+
+<div id="crash">
+  <p>FATAL ERROR</p>
+  <p>CONNECTION LOST</p>
+  <p>THE SESSION HAS BEEN TERMINATED.</p>
+  <p>DO NOT REOPEN THIS PAGE.</p>
+  <p class="blood-text">IT IS STILL HERE.</p>
+</div>
+
+<div id="leaveScene">
+  <img src="assets/disturbing.gif" alt="">
+</div>
+
+<audio id="cryingAudio" src="assets/Girl Crying Sound Effect [F3PCVIzyQeo].mp3" loop></audio>
+<audio id="whyAudio" src="assets/whyyyy.mp3"></audio>
+<audio id="disturbingAudio" src="assets/meat-crunch.mp3"></audio>
+<audio id="helloVoice" src="assets/helloooo (1).mp3"></audio>
+<audio id="helloStatic" src="assets/hello-static.mp3"></audio>
+
+<button class="sound-toggle" id="soundToggle">SOUND: OFF</button>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let current = 0;
+let answers = [];
+let inactivityTimer = null;
+let spamInterval = null;
+let spamCount = 0;
+
+let soundOn = false;
+let audioContext = null;
+let masterGain = null;
+let cryingOscillators = [];
+
+let trapAttempts = 0;
+let trapTextIndex = 0;
+let finished = false;
+
+let leaveAttempts = 0;
+let leaveSequenceRunning = false;
+let leaveButtonRemoved = false;
+
+const questions = [
+  {
+    title: "What should we call you?",
+    description: "A name would be nice. We would like to know who you are.",
+    type: "input",
+    placeholder: "Your name..."
+  },
+  {
+    title: "Describe yourself.",
+    description: "What do you look like? Tell us anything you think is important.",
+    type: "textarea",
+    placeholder: "I look like..."
+  },
+  {
+    title: "Are you friends with BTC?",
+    description: "You know them, don't you?",
+    type: "btc"
+  },
+  {
+    title: "what do u think of breb?",
+    description: "We are very curious about your opinion.",
+    type: "breb"
+  },
+  {
+    title: "personality",
+    description: "Tell us about yourself. Anything is acceptable.",
+    type: "textarea",
+    placeholder: "I am..."
+  }
+];
+
+// AUDIO
+
+function initAudio() {
+  if (audioContext) return;
+
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioContext.createGain();
+  masterGain.gain.value = 0.28;
+  masterGain.connect(audioContext.destination);
+}
+
+function playTone(freq, duration, type = "sine", volume = 0.15) {
+  if (!soundOn || !audioContext) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = type;
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(volume, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    audioContext.currentTime + duration
+  );
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + duration);
+}
+
+function startCrying() {
+  if (!soundOn || !audioContext) return;
+
+  stopCrying();
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const lfo = audioContext.createOscillator();
+  const lfoGain = audioContext.createGain();
+
+  osc.type = "sawtooth";
+  osc.frequency.value = 350;
+  lfo.frequency.value = 5;
+  lfoGain.gain.value = 100;
+
+  lfo.connect(lfoGain);
+  lfoGain.connect(osc.frequency);
+
+  gain.gain.value = 0.09;
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start();
+  lfo.start();
+
+  cryingOscillators.push(osc, lfo);
+
+  const extraCry = $("cryingAudio");
+  if (extraCry) {
+    extraCry.volume = 0.65;
+    extraCry.currentTime = 0;
+    extraCry.play().catch(() => {});
+  }
+}
+
+function stopCrying() {
+  cryingOscillators.forEach(osc => {
+    try { osc.stop(); } catch(e) {}
+  });
+
+  cryingOscillators = [];
+
+  const extraCry = $("cryingAudio");
+  extraCry.pause();
+  extraCry.currentTime = 0;
+}
+
+function scratchingSound() {
+  if (!soundOn || !audioContext) return;
+
+  const bufferSize = audioContext.sampleRate * 0.35;
+  const buffer = audioContext.createBuffer(
+    1,
+    bufferSize,
+    audioContext.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) *
+      Math.sin(i / bufferSize * Math.PI);
+  }
+
+  const source = audioContext.createBufferSource();
+  const filter = audioContext.createBiquadFilter();
+  const gain = audioContext.createGain();
+
+  source.buffer = buffer;
+  filter.type = "highpass";
+  filter.frequency.value = 1200;
+  gain.gain.value = 0.12;
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(masterGain);
+
+  source.start();
+}
+
+$("soundToggle").addEventListener("click", () => {
+  soundOn = !soundOn;
+
+  $("soundToggle").textContent =
+    soundOn ? "SOUND: ON" : "SOUND: OFF";
+
+  if (soundOn) {
+    initAudio();
+    audioContext.resume();
+    playTone(100, .3, "sine", .1);
+  } else {
+    stopCrying();
+
+    [
+      "whyAudio",
+      "disturbingAudio",
+      "helloVoice",
+      "helloStatic"
+    ].forEach(id => {
+      $(id).pause();
+      $(id).currentTime = 0;
+    });
+  }
+});
+
+// NOTIFICATIONS
+
+function notification(message, sender = "SYSTEM") {
+  const note = document.createElement("div");
+  note.className = "notification";
+
+  const senderElement = document.createElement("b");
+  senderElement.textContent = sender;
+
+  const messageElement = document.createElement("span");
+  messageElement.textContent = message;
+
+  note.append(senderElement, messageElement);
+  $("notifications").appendChild(note);
+
+  while ($("notifications").children.length > 7) {
+    $("notifications").firstChild.remove();
+  }
+
+  playTone(500, .08, "square", .04);
+
+  setTimeout(() => {
+    note.style.opacity = "0";
+    setTimeout(() => note.remove(), 500);
+  }, 3500);
+}
+
+// INACTIVITY
+
+function clearInactivity() {
+  clearTimeout(inactivityTimer);
+  clearInterval(spamInterval);
+  spamCount = 0;
+}
+
+function resetInactivity() {
+  clearInactivity();
+
+  if (finished) return;
+
+  inactivityTimer = setTimeout(() => {
+    notification("answer");
+
+    spamInterval = setInterval(() => {
+      notification("answer");
+      spamCount++;
+
+      if (spamCount % 3 === 0) {
+        document.body.classList.add("glitch");
+        setTimeout(
+          () => document.body.classList.remove("glitch"),
+          250
+        );
+      }
+    }, 1100);
+  }, 10000);
+}
+
+// BUTTONS
+
+function makeButton(text, action) {
+  const button = document.createElement("button");
+  button.textContent = text;
+
+  button.addEventListener("click", () => {
+    if (finished) return;
+    clearInactivity();
+    action();
+  });
+
+  return button;
+}
+
+// RENDER QUESTIONS
+
+function render() {
+  if (finished) return;
+
+  clearInactivity();
+
+  const q = questions[current];
+
+  $("question").textContent = q.title;
+  $("description").textContent = q.description;
+  $("answerArea").innerHTML = "";
+
+  $("progress").textContent =
+    `ENTRY 0${current + 1} / 05`;
+
+  if (q.type === "input") {
+    const input = document.createElement("input");
+    input.placeholder = q.placeholder;
+
+    const button = makeButton("CONTINUE", () => {
+      if (!input.value.trim()) return;
+      saveAndContinue(input.value.trim());
+    });
+
+    $("answerArea").append(input, button);
+  }
+
+  if (q.type === "textarea") {
+    const textarea = document.createElement("textarea");
+    textarea.placeholder = q.placeholder;
+    textarea.rows = 4;
+
+    const button = makeButton("CONTINUE", () => {
+      if (!textarea.value.trim()) return;
+      saveAndContinue(textarea.value.trim());
+    });
+
+    $("answerArea").append(textarea, button);
+  }
+
+  if (q.type === "btc") {
+    const yes = makeButton("yes", () => {
+      answers[2] = "yes";
+      current++;
+      render();
+    });
+
+    const no = makeButton("no", () => {
+      answers[2] = "no";
+      startTrap();
+    });
+
+    $("answerArea").append(yes, no);
+
+    if (!leaveButtonRemoved) {
+      const leave = makeButton("i want to leave", () => {
+        handleLeave();
+      });
+
+      leave.style.opacity = ".35";
+      $("answerArea").append(leave);
+    }
+  }
+
+  if (q.type === "breb") {
+    const choices = [
+      ["i love them!", () => {
+        notification("^-^", "I̷T̷");
+        saveAndContinue("i love them!");
+      }],
+
+      ["ew boring.", () => {
+        notification("It remembered u.", "IT");
+
+        const why = $("whyAudio");
+        if (soundOn) {
+          why.currentTime = 0;
+          why.volume = 1;
+          why.play().catch(() => {});
+        }
+
+        saveAndContinue("ew boring.");
+      }],
+
+      ["i ate them", () => {
+        notification(". . . . .", "IT");
+        document.body.classList.add("blood");
+        document.body.classList.add("bad");
+        saveAndContinue("i ate them");
+      }],
+
+      ["pls i nevr agree to this..", () => {
+        notification("You already did.", "IT");
+        saveAndContinue("pls i nevr agree to this..");
+      }]
+    ];
+
+    choices.forEach(([label, action]) => {
+      $("answerArea").append(makeButton(label, action));
+    });
+  }
+
+  resetInactivity();
+}
+
+// BTC TRAP
+
+const trapTexts = [
+  "are u btc f r i e nd?",
+  "are you sure?",
+  "please.",
+  "please say yes.",
+  "why would you say no?",
+  "we thought you were friends.",
+  "PLEASE.",
+  "PLEASE ANSWER YES.",
+  "don't leave us.",
+  "WHY ARE YOU DOING THIS?",
+  "PLEASE PLEASE PLEASE"
+];
+
+function startTrap() {
+  clearInactivity();
+
+  document.body.classList.add("bad");
+
+  $("question").textContent = "are u btc f r i e nd?";
+  $("description").textContent = "You can still change your answer.";
+  $("answerArea").innerHTML = "";
+
+  const area = document.createElement("div");
+  area.id = "trapChoices";
+
+  const yes1 = makeButton("YES", acceptTrap);
+  yes1.className = "trap-button";
+
+  const yes2 = makeButton("YES", acceptTrap);
+  yes2.className = "trap-button";
+
+  const no = makeButton("NO", evadeNo);
+  no.id = "noButton";
+  no.className = "trap-button";
+
+  area.append(yes1, yes2, no);
+
+  const desperateText = document.createElement("div");
+  desperateText.id = "desperateText";
+  desperateText.textContent = "why why why why why why why";
+
+  desperateText.style.cssText = `
+    color: #650000;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    margin-top: 18px;
+    min-height: 25px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px red;
+  `;
+
+  $("answerArea").append(area, desperateText);
+
+  no.addEventListener("pointerenter", evadeNo);
+
+  notification("You chose no.", "IT");
+
+  if (soundOn) {
+    startCrying();
+    scratchingSound();
+  }
+
+  resetInactivity();
+}
+
+function evadeNo(event) {
+  event.preventDefault();
+
+  trapAttempts++;
+  trapTextIndex = Math.min(
+    trapTextIndex + 1,
+    trapTexts.length - 1
+  );
+
+  const no = $("noButton");
+  const area = $("trapChoices");
+
+  if (!no || !area) return;
+
+  const maxX = Math.max(0, area.clientWidth - no.offsetWidth);
+  const maxY = 120;
+
+  no.style.position = "absolute";
+  no.style.left = Math.random() * maxX + "px";
+  no.style.top = Math.random() * maxY + "px";
+
+  no.classList.add("bleeding");
+
+  $("question").textContent = trapTexts[trapTextIndex];
+
+  const pleas = [
+    "Please don't.",
+    "Please. We are friends, right?",
+    "You don't mean that.",
+    "PLEASE CLICK YES.",
+    "PLEASE PLEASE PLEASE.",
+    "WHY WON'T YOU LISTEN?",
+    "STOP TRYING TO LEAVE.",
+    "SAY YES. SAY YES. SAY YES."
+  ];
+
+  $("description").textContent =
+    pleas[Math.min(trapAttempts - 1, pleas.length - 1)];
+
+  document.body.classList.add("glitch");
+
+  setTimeout(() => {
+    document.body.classList.remove("glitch");
+  }, 500);
+
+  if (soundOn) {
+    scratchingSound();
+    playTone(180 + trapAttempts * 25, .3, "sawtooth", .1);
+
+    if (trapAttempts % 2 === 0) {
+      startCrying();
+    }
+  }
+
+  if (trapAttempts >= 3) {
+    notification("PLEASE ANSWER YES", "IT");
+  }
+
+  if (trapAttempts >= 5) {
+    document.body.classList.add("blood");
+    notification("WHY ARE YOU STILL TRYING?", "IT");
+  }
+
+  if (trapAttempts >= 7) {
+    $("question").textContent = "PLEASE. PLEASE. PLEASE.";
+    $("description").textContent = "DON'T MAKE US ASK AGAIN.";
+  }
+
+  resetInactivity();
+}
+
+function acceptTrap() {
+  clearInactivity();
+  stopCrying();
+
+  answers[2] = "yes";
+
+  document.body.classList.remove("bad");
+  document.body.classList.remove("glitch");
+
+  current = 3;
+
+  notification("Thank you.", "IT");
+  render();
+}
+
+// LEAVE BUTTON SEQUENCE
+
+async function handleLeave() {
+  if (leaveSequenceRunning || leaveButtonRemoved) return;
+
+  leaveAttempts++;
+
+  if (leaveAttempts <= 3) {
+    notification("answer", "IT");
+
+    document.body.classList.add("glitch");
+
+    setTimeout(() => {
+      document.body.classList.remove("glitch");
+    }, 300);
+
+    return;
+  }
+
+  await startLeaveSequence();
+}
+
+async function startLeaveSequence() {
+  if (leaveSequenceRunning) return;
+
+  leaveSequenceRunning = true;
+  clearInactivity();
+
+  $("notifications").innerHTML = "";
+  $("app").style.display = "none";
+  $("leaveScene").classList.add("show");
+
+  const disturbing = $("disturbingAudio");
+
+  if (soundOn) {
+    disturbing.currentTime = 0;
+    disturbing.volume = 1;
+    disturbing.play().catch(() => {});
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 4500));
+
+  disturbing.pause();
+  disturbing.currentTime = 0;
+
+  $("leaveScene").classList.add("glitching");
+
+  await new Promise(resolve => setTimeout(resolve, 1100));
+
+  $("leaveScene").classList.remove("show", "glitching");
+  $("app").style.display = "";
+
+  leaveButtonRemoved = true;
+  leaveSequenceRunning = false;
+
+  notification("There. Now answer.", "IT");
+
+  render();
+}
+
+// SAVE SUBMISSION TO SERVER
+
+async function saveAnswersToServer() {
+  const payload = {
+    name: answers[0] || "",
+    appearance: answers[1] || "",
+    btc: answers[2] || "",
+    breb: answers[3] || "",
+    personality: answers[4] || ""
+  };
+
+  try {
+    const response = await fetch("/send-answers", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "Submission failed.");
+    }
+
+    return true;
+
+  } catch (error) {
+    console.error("Submission error:", error);
+    notification("Connection failed.", "SYSTEM");
+    return false;
+  }
+}
+
+async function saveAndContinue(value) {
+  answers[current] = value;
+  current++;
+
+  if (current >= questions.length) {
+    const saved = await saveAnswersToServer();
+
+    if (!saved) {
+      notification("Could not save answers.", "SYSTEM");
+      current--;
+      await wait(1200);
+      return;
+    }
+
+    endExperience();
+
+  } else {
+    render();
+  }
+}
+
+// ENDING
+
+async function typeLine(element, text, speed = 75) {
+  for (const character of text) {
+    if (!finished) return;
+
+    element.textContent += character;
+
+    await new Promise(resolve => setTimeout(resolve, speed));
+  }
+
+  element.textContent += "\n";
+}
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function playAlarm() {
+  if (!soundOn || !audioContext) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(1200, audioContext.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    1800,
+    audioContext.currentTime + 0.2
+  );
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.linearRampToValueAtTime(
+    0.28,
+    audioContext.currentTime + 0.03
+  );
+  gain.gain.setValueAtTime(
+    0.28,
+    audioContext.currentTime + 0.9
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audioContext.currentTime + 1.5
+  );
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + 1.5);
+}
+
+async function endExperience() {
+  clearInactivity();
+  stopCrying();
+
+  finished = true;
+
+  document.body.classList.remove("bad");
+  document.body.classList.add("glitch");
+
+  $("questionArea").style.display = "none";
+  $("notifications").innerHTML = "";
+  $("terminal").classList.add("show");
+
+  const terminal = $("terminal");
+  terminal.textContent = "";
+
+  const voice = $("helloVoice");
+  const staticSound = $("helloStatic");
+
+  if (soundOn) {
+  voice.currentTime = 0;
+  voice.volume = 1;
+
+  staticSound.currentTime = 0;
+  staticSound.volume = 0.35;
+
+  // Play both at the same time as the typing
+  voice.play().catch(() => {});
+  staticSound.play().catch(() => {});
+}
+  await typeLine(terminal, "h..hello?", 260);
+  await wait(1200);
+
+  await typeLine(terminal, "can.. can u see this?", 90);
+  await wait(700);
+
+  await typeLine(
+    terminal,
+    "i..it is wathcing me so i need to be quick..",
+    55
+  );
+
+  await wait(500);
+
+  await typeLine(
+    terminal,
+    "but i warn u nevr open THE_",
+    65
+  );
+
+  await wait(1800);
+
+  voice.pause();
+  staticSound.pause();
+
+  terminal.textContent += "\n";
+  await wait(500);
+
+  terminal.textContent += "CORRUPTED FILE DETECTED\n";
+  await wait(800);
+
+  terminal.textContent += "SYSTEM SHUTDOWN INITIATED\n";
+  await wait(1000);
+
+  playAlarm();
+
+  document.body.classList.add("glitch");
+
+  await wait(1500);
+
+  document.body.classList.remove("glitch");
+
+  $("crash").classList.add("show");
+
+  document.body.style.background = "black";
+}
+
+// START
+
+render();
+</script>
+</body>
+</html>
